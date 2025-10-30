@@ -1,12 +1,15 @@
-
+import Home from "./pages";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
   return (
     <>
-      <h1>hiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</h1>
-      <h1>hiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</h1>
-      <h1>hiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</h1>
-      <h1>hiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</h1>
+    <Router>
+      <Home />
+      <Routes>
+        {/* <Route path="/home" element={<Home />} /> */}
+      </Routes>
+      </Router>
     </>
   );
 }

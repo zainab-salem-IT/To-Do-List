@@ -3,103 +3,68 @@ import {
   NavigationMenuList,
   NavigationMenuItem,
   NavigationMenuLink,
-} from "@/components/ui/navigation-menu"
-import { Link } from "react-router-dom";
+} from "@/components/ui/navigation-menu";
+import type { SidebarTypes } from "@/types/sideTypes";
+import { Checkbox } from "@/components/ui/checkbox";
 
+const categories: string[] = ["Work", "Study", "Intertainment", "Family"];
 
-      
-
-
-
-
-export default function Navbar() {
+export default function Navbar({
+  selectedCategory,
+  onSelectCategory, // ✅ Correct spelling
+  hideDone,
+  onToggleHideDone,
+}: SidebarTypes) {
   return (
-    <nav className="w-full bg-white shadow-md py-3 mb-14">
-      <NavigationMenu className="mx-auto flex justify-center">
+    <nav className="w-1/5 shadow-md py-3 mb-14 h-lvh relative">
+      <NavigationMenu className="flex flex-col h-full justify-start">
+        <NavigationMenuList className="flex flex-col space-y-2">
+          {/* Show All Tasks */}
+          <NavigationMenuItem>
+            <NavigationMenuLink asChild>
+              <button
+                onClick={() => onSelectCategory(null)} // ✅ show all
+                className={`font-semibold ${
+                  selectedCategory === null ? "text-red-500" : "text-black"
+                }`}
+              >
+                All
+              </button>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
 
-      <Link to="/home" className="flex items-center gap-2">
-        <img
-          src="/src/images/logo.png"
-          alt="Logo"
-          className="w-10 h-10 rounded-full object-cover"
-        />
-      
-      </Link>
+          {/* Loop over categories */}
+          {categories.map((cat: string) => (
+            <NavigationMenuItem key={cat}>
+              <NavigationMenuLink asChild>
+                <button
+                  onClick={() => onSelectCategory(cat)} // ✅ fixed
+                  className={`font-semibold ${
+                    selectedCategory === cat ? "text-red-500" : "text-black"
+                  }`}
+                >
+                  {cat}
+                </button>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          ))}
 
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuLink asChild>
-            <Link
-              to="/home"
-              className="px-4 py-2 text-sm font-medium hover:text-brown-600"
+          {/* Hide Done Tasks Toggle */}
+          <div className="flex items-center space-x-2 mt-4">
+            <Checkbox
+              id="hide-tasks"
+              checked={hideDone}
+              onCheckedChange={onToggleHideDone}
+            />
+            <label
+              htmlFor="hide-tasks"
+              className="text-sm font-medium leading-none cursor-pointer"
             >
-              Home
-            </Link>
-          </NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink asChild>
-             <Link
-             to="/favourite"
-             className="px-4 py-2 text-sm font-medium hover:text-brown-600"
-           >
-             Favourite
-           </Link>
-             
-            
-             
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink asChild>
-             <Link
-             to="/menu"
-              className="px-4 py-2 text-sm font-medium hover:text-brown-600"
-            >
-             Menu
-             </Link>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink asChild >
-              <Link
-              to="/about"
-              className="px-4 py-2 text-sm font-medium hover:text-brown-600"
-            >
-              About us
-            </Link>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-       
-          <NavigationMenuItem>
-            <NavigationMenuLink asChild>
-              <Link
-              to="/contact"
-              className="px-4 py-2 text-sm font-medium hover:text-brown-600"
-            >
-              contact us
-              </Link>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink
-              href="/"
-              className="px-4 py-2 text-sm font-medium hover:text-brown-600"
-            >
-              search
-            </NavigationMenuLink>
-          </NavigationMenuItem><NavigationMenuItem>
-            <NavigationMenuLink asChild>
-              <Link
-              to="/buy"
-              className="px-4 py-2 text-sm font-medium hover:text-brown-600"
-            >
-              buy
-              </Link>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
+              Hide Done Tasks
+            </label>
+          </div>
         </NavigationMenuList>
       </NavigationMenu>
     </nav>
-  )
+  );
 }
